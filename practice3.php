@@ -1,3 +1,5 @@
+
+
 $input = "A4B3C2";
 //Output: "AAAABBBCC"
 
@@ -776,7 +778,7 @@ $queue[] = ['str' => '', 'open' => 0, 'close' => 0];
     }
     print_r($result);
 
- ############################################################################################################################
+// ======================================================================================================
 
 //Merge two sorted linked lists and return it as a new sorted list. The new list should be made by splicing together the nodes of the first two lists.
 
@@ -812,3 +814,25 @@ while ($j < count($list2)) {
 }
 
 print_r($result);
+
+ ############################################################################################################################
+
+              
+enum DiscountType 
+{
+    case Standard;
+    case Seasonal;
+    case Weight;
+}
+function getDiscountedPrice(float $cartWeight, float $totalPrice, 
+        DiscountType $discountType): float
+        {
+            $discount = match ($discountType) {
+                DiscountType::Standard => 6,
+                DiscountType::Seasonal => 12,
+                DiscountType::Weight   => ($cartWeight <= 10) ? 6 : 18,
+            };
+            return round($totalPrice - $discount,2);
+        }
+echo getDiscountedPrice(12, 100, DiscountType::Weight);
+
