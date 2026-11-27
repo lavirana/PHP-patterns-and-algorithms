@@ -82,3 +82,49 @@ for($q=0; $q<$cnt; $q++){
         }
     }
 }
+//===================================================================================================================================================//
+
+//Find Missing Number(s) in a Sequence: Consecutive numbers ki sequence mein se missing number(s) find karna ([1, 2, 3, 5, 7] $\rightarrow$ [4, 6]).
+
+$a5 = [1, 2, 3, 5, 7];
+sort($a5);
+//Res = [4, 6]
+$min = min($a5);
+$max = max($a5);
+$mis = [];
+
+$total = count($a5);
+for($f=$min; $f<= $max; $f++){
+    if(!in_array($f, $a5)){
+        $mis[] = $f; 
+    }
+}
+
+//print_r($mis);
+
+//===================================================================================================================================================//
+
+//Binary Search (Find Target Value): Array ko sort karke Binary Search ke through target element ka index dhoondhna (target = 54).
+
+$ars = [2, 54, 66, 76, 3, 7];
+sort($ars); // Pehle sort karna zaroori hai -> [2, 3, 7, 54, 66, 76]
+
+$tar = 54;
+$left = 0;
+$right = count($ars) - 1;
+$res = -1; // Default -1 agar target na mile
+
+while ($left <= $right) {
+    $mid = intdiv($left + $right, 2); // Beech ka index
+
+    if ($ars[$mid] == $tar) {
+        $res = $mid; // Target mil gaya (Sorted array mein index 3)
+        break;
+    } elseif ($ars[$mid] < $tar) {
+        $left = $mid + 1; // Right half mein dhoondho
+    } else {
+        $right = $mid - 1; // Left half mein dhoondho
+    }
+}
+
+echo $res; // Output: 3
