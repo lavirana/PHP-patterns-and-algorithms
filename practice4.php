@@ -1,7 +1,5 @@
 <?php
-
 //Array & Searching Problems
-
 //Two Sum: Ek array aur target sum diya hai, un do numbers ke indices return karna jinka sum target ke barabar ho ([2, 7, 11, 15], target = 9).
 
 $inp = [2, 7, 11, 15]; // Yeh hamara numbers ka array hai (Index 0 par 2, Index 1 par 7, Index 2 par 11, Index 3 par 15).
@@ -9,7 +7,6 @@ $target = 18; //Humein woh do numbers chahiye jinka jod 18 aaye.
 $result = []; //Is khali array mein hum sahi indices store karenge.
 $sum = 0;
 $count = count($inp); //Array ke total elements ki ginti (4) store kar li taaki baar-baar count() function call na karna pade.
-
 
 //Explanation 
 //Outer Loop (Pehla Number Chunne Ke Liye):
@@ -128,3 +125,31 @@ while ($left <= $right) {
 }
 
 echo $res; // Output: 3
+
+//===================================================================================================================================================//
+
+//Product of Array Except Self: Har index par baaki sabhi elements ka multiplication return karna, bina khud ko include kiye 
+// ([1, 2, 3, 4] $\rightarrow$ [24, 12, 8, 6]).
+
+$za = [1, 2 , 3, 4];  //Yeh hamara input array hai (Index 0 par 1, Index 1 par 2, Index 2 par 3, Index 3 par 4).
+                    //output will be = [24, 12, 8, 6]
+$res = [];            //Is khali array mein hum har position ka final multiplication save karenge.
+
+for($g=0; $g<count($za); $g++){  //Yeh loop ek-ek karke har index (0, 1, 2, 3) par jata hai.
+    $prod = 1;                   //Har naye index ke liye hum multiplication 1 se shuru karte hain 
+                                //(agar 0 rakhenge toh 0 se kuch bhi multiply hokar 0 hi ban jayega).
+    for($j=0; $j<count($za); $j++){  //Yeh loop poore array (0 se 3 tak) ko phir se ghoomta hai taaki saare numbers ko $prod mein multiply kar sake.
+
+    //Question ki shart hai "except self" (yaani khud ko multiply nahi karna).
+    //Jab $g aur $j barabar hote hain ($g == $j), toh iska matlab hai hum usi 
+    // number par khade hain jiska answer nikal rahe hain—isliye use skip kar dete hain.
+    //Jab $g != $j hota hai, tabhi $prod = $prod * $za[$j]; chalta hai.
+
+    if($g != $j){
+        $prod = $prod * $za[$j];
+        }
+    }
+    $res[] = $prod;   //Jab inner loop ($j) poora khatam ho jata hai, toh us index ka final product $res array mein add ho jata hai.
+}
+
+print_r($res);
