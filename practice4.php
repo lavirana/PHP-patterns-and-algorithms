@@ -224,3 +224,22 @@ for ($q = 0; $q < $ct; $q++) {
 
 echo "3rd Smallest: " . $kth_smallest . "\n"; // Output: 8
 echo "3rd Largest: " . $kth_largest . "\n";   // Output: 10
+
+//===================================================================================================================================================//
+
+//Count Frequency/Occurrences of Elements: Array mein har element kitni baar repeat hua hai, uska count nikalna ([4, 6, 4, 3, 6, 4]).
+
+$arr = [4, 6, 4, 3, 6, 4];
+$check_cnt = [];
+$tt = count($arr);
+
+$t = 0;
+
+for($q=0; $q<$tt; $q++){
+    $val = $arr[$q];
+    if (!isset($check_cnt[$val])) {
+        $check_cnt[$val] = 1;
+    } else {
+        $check_cnt[$val]++;   
+    }
+}
