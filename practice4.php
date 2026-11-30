@@ -153,3 +153,74 @@ for($g=0; $g<count($za); $g++){  //Yeh loop ek-ek karke har index (0, 1, 2, 3) p
 }
 
 print_r($res);
+
+//===================================================================================================================================================//
+//Find Kth Largest & Kth Smallest Element: Array mein se K-th sabse bada aur K-th sabse chhota element nikalna ([20, 5, 8, 12, 3, 10], k = 3).
+
+$ar = [20, 5, 8, 12, 3, 10];
+$ks = 3;
+
+$ct = count($ar);
+
+$kth_smallest = null;
+$kth_largest = null;
+
+//sort($ar); // [3, 5, 8, 10, 12, 20]
+
+//sort array via bubble sort
+for ($i = 0; $i < $ct - 1; $i++) {
+    for($k=0; $k<$ct - $i - 1; $k++){
+        if($ar[$k] > $ar[$k + 1]){
+            $temp = $ar[$k];
+            $ar[$k] = $ar[$k + 1];
+            $ar[$k + 1] = $temp;
+        }
+    }
+}
+for ($q = 0; $q < $ct; $q++) {
+    // K-th smallest index ($k - 1 = 2)
+    if ($q == $ks - 1) {
+        $kth_smallest = $ar[$q];
+    }
+    // K-th largest index ($ct - $k = 6 - 3 = 3)
+    if ($q == $ct - $ks) {
+        $kth_largest = $ar[$q];
+    }
+}
+
+echo "3rd Smallest: " . $kth_smallest . "\n"; // Output: 8
+echo "3rd Largest: " . $kth_largest . "\n";   // Output: 10//Find Kth Largest & Kth Smallest Element: Array mein se K-th sabse bada aur K-th sabse chhota element nikalna ([20, 5, 8, 12, 3, 10], k = 3).
+
+$ar = [20, 5, 8, 12, 3, 10];
+$ks = 3;
+
+$ct = count($ar);
+
+$kth_smallest = null;
+$kth_largest = null;
+
+//sort($ar); // [3, 5, 8, 10, 12, 20]
+
+//sort array via bubble sort
+for ($i = 0; $i < $ct - 1; $i++) {
+    for($k=0; $k<$ct - $i - 1; $k++){
+        if($ar[$k] > $ar[$k + 1]){
+            $temp = $ar[$k];
+            $ar[$k] = $ar[$k + 1];
+            $ar[$k + 1] = $temp;
+        }
+    }
+}
+for ($q = 0; $q < $ct; $q++) {
+    // K-th smallest index ($k - 1 = 2)
+    if ($q == $ks - 1) {
+        $kth_smallest = $ar[$q];
+    }
+    // K-th largest index ($ct - $k = 6 - 3 = 3)
+    if ($q == $ct - $ks) {
+        $kth_largest = $ar[$q];
+    }
+}
+
+echo "3rd Smallest: " . $kth_smallest . "\n"; // Output: 8
+echo "3rd Largest: " . $kth_largest . "\n";   // Output: 10
