@@ -243,3 +243,52 @@ for($q=0; $q<$tt; $q++){
         $check_cnt[$val]++;   
     }
 }
+
+//===================================================================================================================================================//
+
+//Separate Even and Odd Numbers: Ek array mein se even aur odd numbers ko do alag-alag arrays mein divide karna ([1..8]).
+
+$check_even_odd = [1,2,3,4,5,6,7,8];
+$even = [];
+$odd = [];
+
+for($qq=0; $qq<count($check_even_odd); $qq++){
+
+    if($check_even_odd[$qq] % 2 == 0){
+        $even[] = $check_even_odd[$qq];
+    }else{
+        $odd[] = $check_even_odd[$qq];
+    }
+
+}
+
+//===================================================================================================================================================//
+
+//Remove Duplicates from an Array: Array mein se duplicate values hatakar sirf unique elements rakhna ([1, 2, 3, 2, 1, 4, 5, 4] $\rightarrow$ [1, 2, 3, 4, 5]).
+
+$d_arr = [1, 2, 3, 2, 1, 4, 5, 4, 6, 6];
+$check_dup = [];
+for($qq=0; $qq<count($d_arr); $qq++){
+    if(!in_array($d_arr[$qq], $check_dup)){
+        $check_dup[] = $d_arr[$qq];
+    }
+}
+
+print_r($check_dup);
+
+
+//second way
+$d_arr = [1, 2, 3, 2, 1, 4, 5, 4, 6, 6];
+$seen = [];
+$unique = [];
+$len = count($d_arr);
+
+for ($qq = 0; $qq < $len; $qq++) {
+    $val = $d_arr[$qq];
+    if (!isset($seen[$val])) {
+        $seen[$val] = true;
+        $unique[] = $val;
+    }
+}
+
+print_r($unique);
