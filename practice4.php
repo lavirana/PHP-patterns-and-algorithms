@@ -311,3 +311,77 @@ for($f=0; $f<$len; $f++){
      }
 }
 print_r($mz);
+
+//===================================================================================================================================================//
+
+//Find Pair with Given Sum (Two Pointers): Array mein check karna ki kya koi aisa pair exist karta hai jinka sum target ke barabar ho ([4, 6, 7, 2, 4], target = 13).
+
+$ck = [4, 6, 2, 7, 4];
+$target = 13;
+$leng = count($ck);
+$res = [];
+
+sort($ck); // Ab array ho jayega: [2, 4, 4, 6, 7]
+
+$left = 0;
+$right = count($ck) - 1;
+$res = "Not Found";
+
+while ($left < $right) {
+    $sum = $ck[$left] + $ck[$right];
+    if ($sum == $target) {
+        $res = [$ck[$left], $ck[$right]]; // Pair mil gaya: [6, 7]
+        break; // Pair milte hi loop rok dein
+    }elseif ($sum < $target) {
+        $left++;  // Sum chhota hai, toh left pointer aage badhayein
+    } else {
+        $right--; // Sum bada hai, toh right pointer peeche layein
+    }
+}
+//print_r($res);
+
+//===================================================================================================================================================//
+
+
+
+
+
+//String Manipulation Problems
+
+//Reverse a String Without Built-in Functions: Loop ka use karke string ko reverse karna ("helloworld").
+
+$st = "helloworld";
+$result = "";
+
+for ($d = strlen($st) - 1; $d >= 0; $d--) {
+    $result .= $st[$d]; 
+}
+
+echo $result; 
+
+
+//Without Built-in Functions
+
+$st = "helloworld";
+$result = "";
+
+$len = 0;
+while (isset($st[$len])) {
+    $len++;
+}
+
+for ($d = $len - 1; $d >= 0; $d--) {
+    $result .= $st[$d];
+}
+
+echo $result; 
+
+
+
+
+
+
+
+
+
+
