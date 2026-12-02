@@ -380,6 +380,59 @@ echo $result;
 
 
 
+//===================================================================================================================================================//
+
+//String Decompression (Run-Length Decoding): Character aur uske aage likhe number ke hisaab se string expand karna ("A4B3C2" $\rightarrow$ "AAAABBBCC").
+
+
+$st = "A4B3C2";
+$result = "";
+$len = strlen($st);
+
+// Har baar 2 steps aage badhein (0, 2, 4...)
+for ($i = 0; $i < $len; $i += 2) {
+    $char = $st[$i];                // Character nikalen (e.g., 'A')
+    $count = (int)$st[$i + 1];  // Uske aage ka number nikalen (e.g., 4)
+
+    // Character ko $count baar result mein jodein
+    for ($j = 0; $j < $count; $j++) {
+        $result .= $char;
+    }
+}
+//echo $result;
+
+//===================================================================================================================================================//
+
+//Character Frequency Count in a String: String ke har character ki occurrence count karna ("google"$\rightarrow$ ['g' => 2, 'o' => 2, 'l' => 1, 'e' => 1]).
+
+$string = "google";
+//['g' => 2, 'o' => 2, 'l' => 1, 'e' => 1]
+
+$split = str_split($string);
+$cntt = count($split);
+$check_chr = [];
+
+for($d=0; $d < $cntt; $d++){
+     // Agar yeh character pehle count ho chuka hai, toh skip karein
+    if (isset($check_chr[$split[$d]])) {
+        continue;
+    }
+
+    $cnt = 0; // 0 se shuru karein
+    for ($q = 0; $q < $cntt; $q++) { // Poora array check karein
+        if ($split[$d] == $split[$q]) {
+            $cnt++;
+        }
+    }
+    $check_chr[$split[$d]] = $cnt;
+}
+
+print_r($check_chr);
+
+
+//===================================================================================================================================================//
+
+
 
 
 
