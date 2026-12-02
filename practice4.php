@@ -292,3 +292,22 @@ for ($qq = 0; $qq < $len; $qq++) {
 }
 
 print_r($unique);
+
+//===================================================================================================================================================//
+
+//Move All Zeros to the End: Array ke saare 0s ko end mein shift karna bina non-zero elements ka order bigade ([1, 0, 3, 0, 5] $\rightarrow$ [1, 3, 5, 0, 0]).
+
+
+$mz = [1, 0, 3, 0, 5];
+$len = count($mz);
+
+for($f=0; $f<$len; $f++){
+     for($d=0; $d<$len - $f - 1; $d++){
+        if($mz[$d] == 0){
+            $tmp = $mz[$d];
+            $mz[$d] = $mz[$d + 1];
+            $mz[$d + 1] = $tmp;
+        }
+     }
+}
+print_r($mz);
