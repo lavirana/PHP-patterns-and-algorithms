@@ -433,7 +433,26 @@ print_r($check_chr);
 //===================================================================================================================================================//
 
 
+//String Compression (Run-Length Encoding): Consecutive repeating characters ko count ke saath compress karna ("AAAABBBCCDAABBB" $\rightarrow$ "A4B3C2D1A2B3").
 
+
+$sss = "AAAABBBCCDAABBB";
+$results = "";
+$leng = strlen($sss);
+$count = 1; // Har character kam se kam 1 baar toh hai hi
+
+for ($i = 0; $i < $leng; $i++) {
+    // Check karein ki agla character exist karta hai aur current ke barabar hai ya nahi
+    if ($i + 1 < $leng && $sss[$i] == $sss[$i + 1]) {
+        $count++;
+    } else {
+        // Jaise hi character badle (ya string khatam ho), character aur count jod dein
+        $results .= $sss[$i] . $count;
+        $count = 1; // Agle naye character ke liye count wapas 1 kar dein
+    }
+}
+
+echo $results;
 
 
 
