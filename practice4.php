@@ -454,6 +454,28 @@ for ($i = 0; $i < $leng; $i++) {
 
 echo $results;
 
+//===================================================================================================================================================//
+//Armstrong Number Check: Check karna ki diya gaya number Armstrong hai ya nahi (370, bina strlen()aur pow() use kiye).
+
+$num = 153;
+$digits = 0;
+$sum = 0;
+
+for ($temp = $num; $temp > 0; $temp = (int)($temp / 10)) {
+    $digits++;
+}
+
+
+for ($temp = $num; $temp > 0; $temp = (int)($temp / 10)) {
+    $rem = $temp % 10;    
+    $sum += $rem ** $digits;
+}
+
+if ($sum == $num) {
+    echo "$num is an Armstrong Number";
+} else {
+   echo "$num is NOT an Armstrong Number";
+}
 
 
 
