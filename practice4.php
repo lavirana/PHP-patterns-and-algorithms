@@ -478,4 +478,55 @@ if ($sum == $num) {
 }
 
 
+//===================================================================================================================================================//
+
+//Cart Discount Calculator (PHP 8 Enum & match): DiscountType enum (Standard, Seasonal, Weight) aur cart weight ke basis par final discounted price calculate karna.
+
+
+enum DiscountType {
+    case Standard;
+    case Seasonal;
+    case Weight;
+}
+
+function calculateDiscountedPrice(float $price, float $weight, DiscountType $type): float {
+
+$discountPercent = match ($type) {
+    DiscountType::Standard => 6,
+    DiscountType::Seasonal => 12,
+    DiscountType::Weight => ($weight < 10) ? 4 : 18,
+};
+
+// Final price calculate karein
+$discountAmount = ($price * $discountPercent) / 100;
+return $price - $discountAmount;
+
+}
+
+// Example Usage:
+echo calculateDiscountedPrice(1000, 5, DiscountType::Standard) . "\n"; // Output: 940 (6% off)
+echo calculateDiscountedPrice(1000, 5, DiscountType::Seasonal) . "\n"; // Output: 880 (12% off)
+echo calculateDiscountedPrice(1000, 12, DiscountType::Weight)  . "\n"; // Output: 820 (18% off, kyunki weight >= 10 hai)
+echo'<br>';
+//===================================================================================================================================================//
+
+//String Manipulation Problems
+
+//Reverse Words in a Sentence: Sentence ke words ka order reverse karna bina words ke letters ko ulta kiye
+//  ("Hello World JavaScript" $\rightarrow$ "JavaScript World Hello").
+
+
+$string = "Hello World JavaScript";  //JavaScript World Hello
+$exploded = explode(" ", $string);
+$ccnt = count($exploded);
+$result = "";
+for($q=$ccnt - 1; $q>=0; $q--){
+    $result .= $exploded[$q];
+        if($q > 0){
+            $result .= " ";
+        }
+}
+echo $result;
+
+
 
