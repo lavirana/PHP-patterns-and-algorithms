@@ -1,0 +1,764 @@
+COMMON IMPORTANT QUESTIONS
+
+- How to design the Project Structure?
+- How to design the database SCHEMA?
+- How to design the System structure?
+- What is the Software Development life cycle - (SDLC)? 
+- How you can handle large number of data?
+- How you can scaling the database?
+- How you create a secure rest api which handle very large number of data ?
+- Difference between document.ready function AND window.load in javascript?
+- What is an Interface?  - pending
+- What is Abstract class?  - pending
+- PHP 8 Features explained with examples - (compared to previous version)
+- All DATATYPES IN AJAX AND TYPES OF RESULTS IN AJAX?
+- What is JSON?
+- What is promises in JAVASCRIP - pending
+- Session AND how to store data server side or client SidSQL Injection and how to Preven
+- Solve Production server errVulnerability
+- HTTP Status Error Code
+- Explain types of error in a PHP and how to handle the error in PHP?
+- Explain DOM?
+- SQL and MYSQL , and time-series
+- All GIT COMMANDS
+
+- Main Questions - Explain - REVISE FROM WEBSITE
+    - Migration
+    - CI/CD Pipeline
+    - Nginx vs Apache - Web Server 
+    - Database design
+    - Agile and Scrum
+    - VPS Server
+    - .htaccess
+    - Docker
+    - API’S - Versions importance, Authentication & Authorization
+    - RESTFUL API
+
+
+
+How to design the Project Structure?
+
+- I organise the project using a clean, modular, or MVC-based architecture so the code is easy to read, test, and scale.
+
+- Separation of Concerns: I divide the code into clear layers—Routes (URL endpoints), Controllers (handling requests/responses), Services (core business logic), and Models/Repositories (database queries).
+
+- Shared Folders: I keep reusable code in dedicated folders like middleware (authentication, error handling),utils/helpers, config (environment variables, DB connection), and validations.
+
+- This structure ensures that if a team grows, multiple developers can work on different features without breaking each other's code.
+
+
+HOW TO DESIGN THE DATABASE SCHEMA?
+
+- Understand Requirements: First, I identify what features the app needs and what queries will run most frequently.
+- Identify Entities & Relationships: I list the main tables (like Users, Orders, Products) and define their relationships—One-to-One, One-to-Many, or Many-to-Many (using a junction/pivot table).
+
+- Choose Right Data Types & Constraints: I use proper types (like DECIMAL for money, TIMESTAMP for dates) and enforce data integrity using PRIMARY KEY, FOREIGN KEY, UNIQUE, and NOT NULL.
+
+- Indexing & Auditing: Finally, I add created_at and updated_at timestamps, and place indexes on foreign keys and frequently searched columns.
+
+
+
+How to design the System structure?
+
+When designing a system from scratch, I think about how data flows from the user to the database and how it handles growth:
+
+- Client & Load Balancer: Users hit a Load Balancer (like Nginx or AWS ALB), which distributes traffic evenly across multiple backend application servers so no single server crashes.
+
+- Stateless Backend Servers: I keep the backend API stateless (using JWTs or Redis for sessions) so we can easily add or remove servers based on traffic.
+
+- Caching Layer: I place Redis between the backend and database to serve frequently requested data from memory in milliseconds.
+
+- Database & Storage: I use a primary relational database (like MySQL) for structured data, read replicas for heavy read traffic, and cloud object storage (like AWS S3) for images and files.
+
+- Asynchronous Queues: For heavy tasks like sending emails or processing reports, I use message queues (like RabbitMQ or Redis Queues) so the user doesn't have to wait.
+
+
+
+What is the Software Development life cycle - (SDLC)?
+
+SDLC is a step-by-step process used by software teams to build high-quality software efficiently and on time
+- Requirement Analysis: Gathering what the client or business actually needs.
+- Planning & System Design: Deciding the tech stack, database schema, system architecture, and project timeline.
+- Development (Coding): Writing clean, modular code according to the design.
+- Testing (QA): Running unit tests, integration tests, and security checks to catch bugs before launch.
+- Deployment: Releasing the tested application to the production server (often using CI/CD pipelines).
+- Maintenance: Monitoring server logs, fixing live issues, and releasing updates based on user feedback.
+
+
+
+How you can handle large number of data?
+
+To handle millions of records without slowing down the application, I use a combination of query, API, and storage techniques
+
+Pagination: Never fetch all rows at once. I use LIMIT/OFFSET or Cursor-based pagination (which is much faster for millions of rows) so the API only returns 20–50 records per request.
+
+Database Indexing: Add indexes on columns used in WHERE, JOIN, and ORDER BY clauses so the database doesn't scan the entire table.
+
+Selective Fields: Avoid SELECT * and fetch only the exact columns needed by the frontend.
+
+Batch Processing & Queues: When importing, exporting, or updating millions of rows, process them in small chunks (e.g., 1,000 rows at a time) using background workers instead of a single massive request.
+
+Archiving Old Data: Move old, rarely accessed data (like logs older than 2 years) to separate archive tables or cold storage.
+
+
+
+
+How you can scaling the database?
+
+Database scaling happens in stages as traffic and data grow:
+
+Query & Index Optimization: First, optimize slow queries using EXPLAIN and add proper indexes.
+Caching: Use Redis to cache frequent read queries so they don't hit the database every time.
+Vertical Scaling (Scale Up): Upgrade the existing database server with more RAM, CPU, and faster SSDs.
+Read Replicas (Horizontal Scaling for Reads): Set up one Primary database for INSERT/UPDATE/DELETE operations and multiple Read Replicas to handle SELECT queries.
+
+Partitioning & Sharding: Split huge tables into smaller pieces within the same database (Partitioning, e.g., by year) or split data across multiple database servers (Sharding, e.g., by region or user ID).
+
+
+
+
+How you create a secure rest api which handle very large number of data ?
+
+To build a REST API that is both fast at scale and secure, I combine performance patterns with strict security checks:
+
+For Large Data (Performance):
+
+- Implement Cursor-based Pagination and filtering so payloads stay small.
+
+- Use Gzip/Brotli compression to shrink JSON response sizes over the network.
+
+- Add Redis caching with proper cache invalidation for repeated GET requests.
+
+- Use Connection Pooling so the database handles concurrent API requests smoothly.
+
+For Security:
+
+- Enforce HTTPS, validate all incoming request inputs strictly, and use Parameterized Queries / ORMs to prevent SQL Injection.
+
+- Use JWT or OAuth2 for authentication and Role-Based Access Control (RBAC) so users can only access their own data.
+
+- Apply Rate Limiting so a single user or bot cannot overwhelm the API by requesting huge amounts of data repeatedly.
+
+
+
+
+How you can secure Rest API.
+
+I secure a REST API across multiple layers:
+
+* HTTPS / TLS: Encrypt all data in transit so passwords and tokens cannot be intercepted.
+
+* Authentication & Authorization: Use short-lived JWTs (with Refresh Tokens) or OAuth2 to verify who the user is,and RBAC to check what they are allowed to do.
+
+* Input Validation & Sanitization: Validate every request body, query parameter, and header on the server side to block malformed data and XSS attacks.
+
+* Prevent SQL / NoSQL Injection: Always use prepared statements, parameterized queries, or trusted ORMs—never concatenate user input directly into queries.
+
+* Rate Limiting & Throttling: Limit the number of requests per IP/user per minute to prevent Brute-Force and DDoS attacks.
+
+* CORS & Security Headers: Configure CORS to allow requests only from trusted frontend domains, and use security headers (like Helmet in Node.js) while never exposing sensitive stack traces in error responses."
+
+
+————————————————————————————————————————————————————————————
+
+What is Document Ready vs. Window Load
+
+These tell your code when it is safe to start running after a user opens your website.
+
+- $(document).ready(): - Definition: Runs code as soon as the HTML structure (DOM) is finished.
+- window.onload: - Definition: Runs code only after everything (Images, CSS, Videos) has finished downloading.
+
+————————————————————————————————————————————————————————————
+
+PHP 8 Features explained with examples - (compared to previous version)
+
+
+Named Argument - You can pass values to a function by a parameter name, not just position. 
+
+PHP 8 way with named argument:    createUser(age : 30, name: Ashish,  city: NewYork)
+
+PHP 7 and older way: Function createUser($name, $age, $city){ }.   createUser(‘Ashish’, 30, ’New York')
+
+
+Union Types : You can define more than one data type for a variable.
+
+PHP 8 way with union types: function processInput(int | string ) : int | string {  //function body }
+
+
+NullSafe Operator (? ->) Prevent errors when calling methods on null
+
+PHP 8 Way echo $user?->getName();  
+
+Old Way. if($user !== null){  echo $user->getProfile()->getName(); }
+
+
+Match Expression : A better version of switch case.
+
+PHP 8 Way
+
+$message = match($status){
+	'active' => 'Active user’,
+	'inactive' => 'Inactive user’,
+	default => 'Unknown status’,
+};
+
+
+Constructor Property Promotion - Define class properties directly in constructor.
+
+OLD WAY:
+
+Class user {
+ Public  $name;
+ Public function __construct($name){
+  $this->name = $name;
+}
+}
+
+PHP 8 WAY:
+
+Class user { Public function  __construct(public string $name) {}. }
+
+
+JIT (Just In Time) Compilation - PHP becomes faster 
+
+by compiling code at  Runtime. Before PHP 8 interpreted line by line. 
+
+PHP 8 - Compiles code into machine code at runtime for better
+
+Performance. JIT Makes heavy applications faster.
+
+
+
+Throw as Expression What it is: You can throw exceptions inside expressions. 
+
+Old way:
+
+if (!$user) {
+
+    throw new Exception("Not found");
+}
+    
+PHP 8 way:
+
+$user = $data ?? throw new Exception("Not found”);
+
+Ternary Operator ?:
+
+Null coalescing  ?? 
+
+Null Coalescing operator ke saath hi exception handle kar lete hain, jisse code clean aur modern dikhta hai. 
+
+
+————————————————————————————————————————————————————————————
+
+ALL datatypes in Ajax and types of result in Ajax?
+
+The datatypes in jQuery AJAX refers to what kind of data you are expecting to receive from the server.
+
+# text - Raw text (Plain Text)
+
+# html - html code - you can inject into DOM
+
+# JSON - json object (automatically parsed into JavaScript Object)
+
+# Script - javaScript code returned from the server and executed
+
+# xml - XML Document
+
+————————————————————————————————————————————————————————————
+
+Json stands for JavaScript Object Notation. It’s a lightweight format used to store and exchange data, especially a server and a web application or between APIs 
+
+JSON is just data written in a format that both humans and computers can easily read.
+————————————————————————————————————————————————————————————
+
+What is promises in JAVASCRIPT
+
+An object that acts as a "placeholder" for data that is not available yet but will be finished in the future.
+In a javascript , a promises is an object that represents the eventual completion (or failure) of an asyncchronous operation and allows you to handle the result when it becomes available.
+————————————————————————————————————————————————————————————
+
+Difference between session and cookies?
+
+Cookies
+
+- Cookies Stored on the User’s browser - Serve side
+- SIZE LIMIT - SMALL (usually 4kb max)
+- Lifetime - we can set expiry (example - 1 day . 1 year)
+- VISIBLE TO USER - They can see / edit in browser
+
+Session
+
+- SESSIONS - Stored on Server side
+- LIFETIME - Until browser is closed or session expires
+- USED FOR. Login sessions, shopping carts, secure data
+- session_id() gets or sets the unique ID of the user's session
+
+Session AND how to store data server side or client Side 
+
+- Session data stored on the server side
+- On the client side, only a session ID (usually in cookie) is stored
+- That session ID is used to identify which session belongs to which user.
+
+Example : 
+
+- When user login
+- Server creates a session and stores data like user id = 5 on the server
+- Server sends a small session ID cookies (like PHPSESSIONID = abc123) to your browser.
+- Browser sends this ID back with every request -> server looks it up -> fetches your session data.  
+
+————————————————————————————————————————————————————————————
+
+SQL Injection AND How to Prevent
+
+- SQL Injection happens when a web application allows a user to put data (like username, email, or password) directly into a SQL query without validation or escaping.
+- This can let attackers run their own SQL commands on the database.
+
+How To Prevent
+
+- Use ORM (like eloquent in Laravel) - automatically prevents SQL Injection.
+- Validate & sanitise user inputs
+- Database user should not have DROP/DELETE permissions unnecessarily
+
+————————————————————————————————————————————————————————————
+
+Solve Production server error 
+ 
+- Check logs - Look at server logs (e.g Apache, Nginx, application logs) for error messages
+
+- Reproduce the issue - Try to replicate the error in a staging environment to troubleshoot without affecting production.
+
+- Analyse recent changes - Review recent code deployments or configuration changes
+
+- Check dependencies - Ensure all services (database APIs) are operational.
+
+- Debugging - Use debugging tools or techniques to identify the root cause.
+
+- Rollback - If a recent change caused 
+
+- Monitor - Set up Monitoring tools to catch issues early in the future.
+
+
+————————————————————————————————————————————————————————————
+
+Vulnerability - means a weakness in a system, software, or process that can be exploited by an attacker.
+- It could be a coding mistake, misconfiguration, or design flaw.
+- Hackers use these vulnerabilities to steal data, take control, or damage systems.
+
+Example:
+- If a website does not validate user input, an attacker can insert malicious code (SQL Injection) → this is a vulnerability.
+- If your system uses a very weak password, that is also a vulnerability.
+
+Types of Common Vulnerabilities
+
+- SQL Injection (SQLi) → database hack karna.
+
+- Cross-Site Scripting (XSS) → malicious JavaScript run karna.
+
+- Broken Authentication → login system me flaws.
+
+- Insecure Passwords → weak ya easily guessable passwords.
+
+- Unpatched Software → updates/installations na karna.
+
+————————————————————————————————————————————————————————————
+
+HTTP Status Error Code
+
+2xx: Success (Everything is Good)
+
+- 200 OK: The request was successful, and the data is being returned.
+- 201 Created: The request was successful, and a new resource (like a User or Task) was created.
+
+
+3xx: Redirection (The Resource Moved)
+
+- 301 Moved Permanently: The URL has been changed forever.
+- 302 Found: The URL is temporarily redirected.
+
+
+4xx: Client Errors (The User/Developer Made a Mistake)
+
+- 400 Bad Request: The server cannot process the request due to a client error (e.g., wrong syntax).
+- 401 Unauthorized: The user is not logged in or the Bearer Token is missing/invalid.
+- 403 Forbidden: The user is logged in but does not have permission to perform this action (e.g., a "User" trying to access an "Admin" route).
+- 404 Not Found: The server cannot find the requested page or database record (e.g., Task ID 13 does not exist).
+- 422 Unprocessable Entity: Used for Validation Errors. The request was well-formed, but the data is wrong (e.g., an email address that is already taken).
+
+
+5xx: Server Errors (Your Code/Server Crashed)
+
+- 500 Internal Server Error: A generic error message when the Laravel code crashes (e.g., a syntax error or missing Trait).
+- 502 Bad Gateway: One server on the internet received an invalid response from another.
+- 503 Service Unavailable: The server is down for maintenance or overloaded.
+- 504 Gateway Timeout: The server took too long to respond.
+
+————————————————————————————————————————————————————————————
+
+.HTACCESS - htaccess îs short for Hypertext Access. It is a configuration file used by apache-based web server.
+
+Uses of .htaccess File
+
+- The ability to password protect folder
+- Ban users or allow users using IP Addresses
+- Stop directory listings
+- Redirect users to another page or directory automatically
+- Create and use custom error pages
+- Change the way files with certain extensions are utilized
+- Use a different file as the index file by specifying the file extension or specific file.
+- Leveraging browser caching
+
+————————————————————————————————————————————————————————————
+
+SQL - (STRUCTURE QUERY LANGUAGE) It is a standard language used to communicate with relational databases.
+
+MY SQL - (The Relational Database) - Mysql is the specific software (RDBMS) that stores your data. It is the backbone of Wordpress and laravel
+
+Time Series Database - A time series database is optimized for storing data points that are indexed by time.
+
+Influx DB :This is the market leader for TSDBs. It can handle millions of data points per second.
+
+————————————————————————————————————————————————————————————
+
+
+ALL GIT COMMANDS
+
+Setup commands - (First Time Only)
+
+# Set your name and email - shows in every commit
+Git config —global user.name “Ashish Rana”
+Git config —global user.email “Ashish@gmail.com”
+
+# check your config
+Git config —list
+
+# Initialize a new repo -   Git init
+
+# Clone an existing repo -  git clone https://github.com/lavirana/team-chat-app.git
+
+# Clone into specific folder name - git clone https://github.com/lavirana/team-chat-app.git my-folder
+
+
+STATUS AND HISTORY
+
+# See what files changed - most used command - Git status
+
+#  See Commit history - Git log
+
+# Clean one-line log - easier to read - Git log —online
+
+# See log with graph —branches visible - Git log —online —graph —all
+
+# See what changed in a file - Git diff
+
+# See what is staged (ready to commit) - Git diff —staged
+
+
+BRANCH COMMANDS  - MOST IMPORTANT
+
+# See all Branches - Git branch
+
+# See all branches including remote - Git branch -a
+
+# Create new branch - Git branch feature/login
+
+# Switch to branch - Git checkout feature/login
+
+# Create and switch in one command (modern way) - Git switch -c feature/login
+
+# Switch branch (modern way) - Git switch main
+
+# Delete a branch (after merging) - git branch -d feature/login
+
+# Force delete branch (even if not merged) - git branch -D feature/login
+
+# Rename current branch - Git branch -m new-branch-name
+
+
+MERGE AND REBASE
+
+# Merge branch into current branch
+# First go to the main - Git switch main
+
+# Then merge feature branch - Git merge feature/login
+
+# Merge with commit message - Git merge feature/login —no—ff
+
+# Rebase - Apply commits on top of another branch - Git rebase main
+
+# Abort rebase if conflict - Git rebase —abort
+
+Merge vs Rebase - simple difference:
+Merge → keeps all history, creates merge commit 
+Rebase → cleaner history, puts your commits on top
+
+
+REMOTE COMMANDS
+
+# See remote connection - Git remote -v
+
+# Add remote origin - Git remote add origin https://github.com/lavirana/repo.git
+
+# Change remote URL - git remote set-url origin https://github.com/lavirana/new-repo.git
+
+# Remove Remote - git remote remove origin
+
+# Fetch changes from remote - does not merge - Git fetch origin
+
+# Pull = fetch + merge. - Git pull origin main
+
+# Push to specific branch  - git push origin feature/login 
+
+# Push and set upstream (first time)  - git push -u origin main 
+
+# Delete remote branch  - git push origin --delete feature/login
+
+
+UNDO AND FIX MISTAKES - VERY IMPORTANT
+
+# Unstaged a file (undo git add) - Git restore —staged filename.php
+
+# Discard changes in working directory (dangerous — cannot undo)  - git restore filename.php
+
+# Undo last commit but KEEP changes  - git reset --soft HEAD~1
+
+# Undo last commit and REMOVE changes (dangerous)  - git reset --hard HEAD~1
+
+# Undo last 3 commits but keep changes - git reset --soft HEAD~3 
+
+# Fix last commit message  - git commit --amend -m "correct message” 
+
+# Add forgotten file to last commit  - git add forgotten-file.php git commit --amend --no-edit 
+
+# Revert a commit — creates new commit that undoes it 
+# Safe to use on shared/public branches 
+git revert abc1234 
+
+``` **reset vs revert — simple difference:** ``` 
+reset → erases history — use only on YOUR local branch
+revert → keeps history, adds undo commit — safe for shared branches
+
+————————————————————————————————————————————————————————————
+
+
+Types of API
+
+# REST API = Representational State Transfer 
+REST API represent a BRIDGE between two applications. It allows a client to talk to a server using the HTTP protocols.
+
+The client sends a Request and the server sends back a Response (usually in JSON Format)
+
+The 4 main HTTP Methods:
+
+GET: Retrieve data 
+POST: Create new data
+PUT/PATH: Update existing data
+DELETE: Remove data
+—————————————————————————————————————————————————
+
+Why is it called REST?
+
+Stateless: The server doesn't "remember" previous requests. Every request must contain all the info needed (like an API token).
+—————————————————————————————————————————————————
+
+# GRAPHQL API - Modern Alternative to REST
+
+Problem with REST:
+REST — you get what server gives you 
+
+GET /users/1 
+Response gives you: id, name, email, phone, address, age, avatar, role, created_at... But you only needed: name and email!
+
+
+GraphQL Solution — ask only what you need:
+You ask exactly what you want, Response — only what you asked
+—————————————————————————————————————————————————
+# WebSocket - is used when you need **live, real-time** data.
+—————————————————————————————————————————————————
+# WEBHOOK APIs - Is called a Reverse API, Normally you ask the server but in case of web hook server tells you automatically.
+
+REAL LIFE EXAMPLE:
+
+ Razorpay/Cashfree — notifies when payment done 
+ GitHub — notifies when code is pushed 
+ Stripe — notifies when subscription renewed 
+ WhatsApp Business API — notifies when message received 
+
+**How webhook works:**
+
+Step 1: You give your URL to the service "Send data to: https://myapp.com/webhook” 
+Step 2: When event happens — they POST data to your URL 
+Step 3: You receive and process it
+—————————————————————————————————————————————————
+
+HOW I MAKING API SECURE?
+
+Authentication - Who are you? -  Every API request must prove identity. Like showing ID Card before entering a building  - USE JWT OR LARAVEL SANCTUM
+
+Authorization - What you are allowed to do?
+
+RATE LIMITING - Without rate limiting - one user can send 1 million requests and crash your server.
+
+INPUT VALIDATION - never trust user input. Always validate everything
+
+SQL Injection Prevention - Always use binding OR Use Eloquent - automatically safe
+
+HTTPS Only - Never send API data over HTTP - Always use HTTPS in production.
+
+CORS - Control who accesses API
+
+// config/cors.php
+ return [ 'paths'  => ['api/*'], 
+// 
+ Never use * in production 
+'allowed_origins' =>['https://yourfrontend.com'], 
+'allowed_methods' => ['GET', 'POST', 'PUT', 'DELETE'], 
+'allowed_headers' => ['Content-Type', 'Authorization’],
+ ];
+
+HIDE SENSITIVE DATA - 
+
+Security Headers - Add security headers to every response
+
+API Versioning - Safe Update - 
+//Always version your API 
+//old client still work when you make change
+
+———————————————————————————————————————————————————————————————————————————
+MAKING APIs scalable for 10000+ users
+
+What happening without scaling?
+
+* To many database queries
+* Server RAM full
+* No caching
+* Single server handling everything
+
+
+DATABASE OPTIMIZATION- BIGGEST IMPACT
+
+ADD INDEXES:
+-- Columns you search/filter by must have indexes 
+
+CREATE INDEX idx_users_email ON users(email); 
+CREATE INDEX idx_messages_channel ON messages(channel_id); 
+CREATE INDEX idx_orders_user ON orders(user_id); 
+CREATE INDEX idx_orders_status ON orders(status);
+
+SELECT ONLY NEEDED COLUMNS - Never return All Records - pagination
+
+
+Caching — Fastest Way to Scale Cache means store result once — return same result for next requests without hitting database.
+
+Without cache:   10,000 users request dashboard  = 10,000 database queries 
+
+With cache:  First request → hits database → stores result  - Next 9,999 → return cached result → no database hit! 
+
+Queue Jobs — Do Not Make API Wait 
+Heavy tasks like sending emails, generating PDFs, sending notifications — do NOT do them inside API request. 
+
+Without Queue:  - User registers 
+→ API sends welcome email (takes 2 seconds) 
+→ API sends SMS (takes 1 second) 
+→ API generates PDF (takes 3 seconds) 
+→ User waits 6 seconds for response! 
+
+
+ With Queue: User registers 
+→ API dispatches jobs to queue (instant) 
+→ API returns response immediately 
+→ Queue worker sends email in background 
+→ Queue worker sends SMS in background 
+→ Queue worker generates PDF in background
+
+
+———————————————————————————————————————————————————————————————————————————
+
+For 10,000 active users I would focus on four main areas:
+
+First — database optimization. Add proper indexes, fix N+1 queries with eager loading, and use pagination so we never return all records at once.
+
+Second — caching with Redis. Store frequently accessed data in Redis so database is not hit every time. This alone can handle 80% of the load.
+
+Third — queue jobs for heavy tasks. Emails, notifications, PDF generation — all go to background queue so API responds immediately.
+
+Fourth — horizontal scaling with load balancer. Multiple server instances behind a load balancer, shared Redis for sessions and cache, S3 for file storage, and RDS for database.
+
+With these four things — the same Laravel application can handle 10,000 to 100,000 users without major changes."
+———————————————————————————————————————————————————————————————————————————
+Unit Test:  
+→ Test each small piece of code 
+→ Does function X return correct result? 
+→ Tools: PHPUnit, Jest, Vitest 
+→ Run with: php artisan test 
+
+Load Test: 
+→ Test how app handles many users 
+→ Does app stay fast under pressure? 
+→ Tools: JMeter, Artillery, Apache Bench (ab) 
+→ Find bottlenecks before users do 
+
+Unit Testing:
+I write unit tests to verify that each function or method works correctly in isolation. In Laravel I use PHPUnit — I test individual service methods, API endpoints, and edge cases. For example I test that the register API returns a 201 status with a token, that the login API returns 401 with wrong password, and that business logic like price calculation returns correct values. This gives confidence that when I change code — nothing breaks unexpectedly.
+
+Load Testing:
+Load testing checks how the application performs under heavy traffic. 
+I use tools like Apache JMeter or Artillery to simulate hundreds or thousands of concurrent users hitting the API. 
+This helps identify bottlenecks — like slow database queries or memory issues — before they affect real users. 
+For example if load testing shows the API slows down at 500 users — I know I need to add caching or optimize queries before going to production.
+——————————————————————————————————————————————————————————————————————————
+
+Scope resolution operator (::) - It is used to access members of a class (like methods, variables or constants) without needing to create an object of that class first.
+
+Access static methods and properties  - Normally to use a class, we create an object with the (new) keyword. But static members belong to the class itself,  we can use (::) to reach them.
+EXAMPLE CODE
+class Database {
+    public static $connectionCount = 0;
+
+    public static function connect() {
+        return "Connected!";
+    }
+}
+
+// Accessing without 'new Database()'
+echo Database::$connectionCount; 
+echo Database::connect();
+Access without ’new database()’	
+echo Database::$connectionCount;
+echo Database::connect();
+
+
+Accessing class constants - Constants are values that never change. They are always accessed using the scope resolution operator.
+
+class Status {
+    const PENDING = 0;
+    const COMPLETED = 1;
+}
+
+echo Status::PENDING; // Output: 0
+
+
+The parent and self keyword -  Inside a class, you use these keywords with :: to refer to the class itself or the one it inherited from.
+* self::: Refers to the current class.
+* parent::: Refers to the parent class (used to call a version of a method that was overridden).
+class Logger {
+    public function log() {
+        echo "Base logging...";
+    }
+}
+
+class FileLogger extends Logger {
+    public function log() {
+        parent::log(); // Calls the parent's log method
+        echo " Saving to file.";
+    }
+}	
+———————————————————————————————————————————————————————————————————————————
+
+
+
+
+
+
+
+
